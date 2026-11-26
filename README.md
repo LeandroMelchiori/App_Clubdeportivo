@@ -225,8 +225,8 @@ La VM puede crear y leer backups, pero no borrarlos ni sobrescribirlos.
 **Probar un backup sin tocar producción.** Restaura en la base aparte `clubdeportivo_restauracion` y compara cuántas filas tiene cada tabla:
 
 ```bash
-sudo club-deportivo-restaurar                                    # el más reciente
-sudo club-deportivo-restaurar postgres/clubdeportivo-<fecha>.dump  # uno puntual
+sudo /usr/local/sbin/club-deportivo-restaurar                                    # el más reciente
+sudo /usr/local/sbin/club-deportivo-restaurar postgres/clubdeportivo-<fecha>.dump  # uno puntual
 ```
 
 La última prueba real está en [docs/operacion/prueba-de-restauracion.md](docs/operacion/prueba-de-restauracion.md).
@@ -236,7 +236,7 @@ La última prueba real está en [docs/operacion/prueba-de-restauracion.md](docs/
 ```bash
 cd /opt/apps/apps/club-deportivo
 compose() { sudo docker compose --env-file .env --env-file /etc/docker-platform/apps/club-deportivo/runtime.env "$@"; }
-sudo club-deportivo-restaurar postgres/clubdeportivo-<fecha>.dump
+sudo /usr/local/sbin/club-deportivo-restaurar postgres/clubdeportivo-<fecha>.dump
 sudo systemctl stop club-deportivo-autodeploy.timer
 compose stop api
 sudo docker exec club-deportivo-postgres-1 psql -U clubdeportivo -d postgres \
